@@ -8,6 +8,20 @@ rust/   Rust implementations (snake_case names, same folder structure)
 data/   shared input files (matrices etc.) used by every language
 ```
 
+## How to Run
+
+**C++** (from `cpp/`):
+```sh
+g++ -std=c++23 -IdataStructures pathSolvers/dijkstras.cpp && ./a.out
+./a.out 25 ../data/iterativeSolvers/A.txt ../data/iterativeSolvers/b.txt
+```
+
+**Rust** (from `rust/`):
+```sh
+cargo run --bin dijkstras
+cargo run --bin gauss_sidel -- 25 ../data/iterativeSolvers/A.txt ../data/iterativeSolvers/b.txt
+```
+
 ### Data Structures
 | Structure | C++ | Rust |
 |---|:-:|:-:|
