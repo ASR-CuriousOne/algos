@@ -22,7 +22,6 @@ constexpr int INF = std::numeric_limits<int>::max();
 
 int main() {
   int n, e;
-
   std::cin >> n >> e;
 
   std::vector<std::vector<Edge>> adjList(n + 1);
@@ -47,6 +46,7 @@ int main() {
 
   minHeap.push({0, start});
 
+
   while (!minHeap.empty()) {
     auto [dist, curr] = minHeap.top();
     minHeap.pop();
@@ -61,6 +61,7 @@ int main() {
       }
     }
   }
+
 
   for (int i = 1; i <= n; i++) {
     if (distances[i] == INF) {

@@ -1,0 +1,149 @@
+[package]
+name = "algo"
+version = "0.1.0"
+edition = "2024"
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[lib]
+name = "data_structures"
+path = "data_structures/lib.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.dev]
+opt-level = 1
+
+[[bin]]
+name = "dfa"
+path = "automaton/dfa.rs"
+
+[[bin]]
+name = "merkle_tree"
+path = "blockchain/merkle_tree.rs"
+
+[[bin]]
+name = "belady"
+path = "caching/belady.rs"
+
+[[bin]]
+name = "runge_kutta"
+path = "differential_solvers/runge_kutta.rs"
+
+[[bin]]
+name = "runge_kutta_system"
+path = "differential_solvers/runge_kutta_system.rs"
+
+[[bin]]
+name = "ntt"
+path = "fft/ntt.rs"
+
+[[bin]]
+name = "polynomial_multiplication"
+path = "fft/polynomial_multiplication.rs"
+
+[[bin]]
+name = "gauss_sidel"
+path = "iterative_solvers/gauss_sidel.rs"
+
+[[bin]]
+name = "jacobi_eigenvalue"
+path = "iterative_solvers/jacobi_eigenvalue.rs"
+
+[[bin]]
+name = "simple_jacobi_iter"
+path = "iterative_solvers/simple_jacobi_iter.rs"
+
+[[bin]]
+name = "cholesky"
+path = "linear_equation_solvers/cholesky.rs"
+
+[[bin]]
+name = "trivial"
+path = "linear_equation_solvers/trivial.rs"
+
+[[bin]]
+name = "gale_shapley"
+path = "missiz/gale_shapley.rs"
+
+[[bin]]
+name = "gcd"
+path = "missiz/gcd.rs"
+
+[[bin]]
+name = "gosper"
+path = "missiz/gosper.rs"
+
+[[bin]]
+name = "heaps_algorithm"
+path = "missiz/heaps_algorithm.rs"
+
+[[bin]]
+name = "kahns_algorithm"
+path = "missiz/kahns_algorithm.rs"
+
+[[bin]]
+name = "kruskals"
+path = "missiz/kruskals.rs"
+
+[[bin]]
+name = "sorting"
+path = "missiz/sorting.rs"
+
+[[bin]]
+name = "bellman_ford"
+path = "path_solvers/bellman_ford.rs"
+
+[[bin]]
+name = "dijkstras"
+path = "path_solvers/dijkstras.rs"
+
+[[bin]]
+name = "floyd_warshall"
+path = "path_solvers/floyd_warshall.rs"
+
+[[bin]]
+name = "radix_sort"
+path = "sorting/radix_sort.rs"
+
+[[bin]]
+name = "radix_sort_optimal"
+path = "sorting/radix_sort_optimal.rs"
+
+[[bin]]
+name = "euler_tour"
+path = "trees/euler_tour.rs"
+
+[[bin]]
+name = "bloom_filter_test"
+path = "data_structures/data_structure_tests/bloom_filter_test.rs"
+
+[[bin]]
+name = "ds_test"
+path = "data_structures/data_structure_tests/ds_test.rs"
+
+[[bin]]
+name = "fenwick_test"
+path = "data_structures/data_structure_tests/fenwick_test.rs"
+
+[[bin]]
+name = "linked_list_test"
+path = "data_structures/data_structure_tests/linked_list_test.rs"
+
+[[bin]]
+name = "lru_test"
+path = "data_structures/data_structure_tests/lru_test.rs"
+
+[[bin]]
+name = "seg_tree_test"
+path = "data_structures/data_structure_tests/seg_tree_test.rs"
+
+[[bin]]
+name = "trie_test"
+path = "data_structures/data_structure_tests/trie_test.rs"
