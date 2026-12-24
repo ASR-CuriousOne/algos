@@ -21,6 +21,14 @@ pedantic = { level = "warn", priority = -1 }
 opt-level = 1
 
 [[bin]]
+name = "scanner"
+path = "io/scanner.rs"
+
+[[bin]]
+name = "input"
+path = "io/input.rs"
+
+[[bin]]
 name = "dfa"
 path = "automaton/dfa.rs"
 

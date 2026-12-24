@@ -55,8 +55,8 @@ cargo run --bin gauss_sidel -- 25 ../data/iterativeSolvers/A.txt ../data/iterati
 | Sorting | Radix Sort | ● | ○ |
 | | Radix Sort (optimal) | ● | ○ |
 | Trees | Euler Tour | ● | ○ |
-| Miscellaneous | GCD | ● | ○ |
-| | Gosper's Hack | ● | ○ |
+| Miscellaneous | GCD | ● | ● |
+| | Gosper's Hack | ● | ● |
 | | Kruskal's Minimum Spanning Tree | ● | ○ |
 | | Kahn's Topological Sort | ● | ○ |
 | | Gale Shapley Stable Matching | ● | ○ |
