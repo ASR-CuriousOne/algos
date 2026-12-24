@@ -1,9 +1,10 @@
-use core::fmt;
-use std::{error::Error, time::Instant};
+use std::error::Error;
+use std::fmt;
+use std::time::{Duration, Instant};
 
-const SIZE: usize = 100_000;
+const SIZE: usize = 10_000;
 const NUM_OF_WARMUPS: u32 = 3;
-const NUM_OF_ITERS: u32 = 100;
+const NUM_OF_ITERS: u32 = 10;
 struct Rng(u64);
 
 impl Rng {
@@ -21,9 +22,7 @@ impl Rng {
     }
 
     fn fill_random_slice(&mut self, random_vec: &mut [u64]) {
-        for i in random_vec.iter_mut() {
-            *i = self.next_u64();
-        }
+        random_vec.fill_with(|| self.next_u64());
     }
 }
 
@@ -107,8 +106,8 @@ where
     merge_sort_rec(&mut a[..mid], &mut temp[..mid]);
     merge_sort_rec(&mut a[mid..], &mut temp[mid..]);
 
-    let (mut i, mut j): (usize, usize) = (0, mid);
-    let mut k: usize = 0;
+    let (mut i, mut j) = (0, mid);
+    let mut k = 0;
     while i < mid && j < slice_size {
         if a[i] <= a[j] {
             temp[k] = a[i];
@@ -160,9 +159,7 @@ where
 
     a.swap(i, n - 1);
 
-    if i > 0 {
-        quick_sort(&mut a[..i]);
-    }
+    quick_sort(&mut a[..i]);
     quick_sort(&mut a[i + 1..]);
 }
 
@@ -171,8 +168,8 @@ fn run_benchmark(
     mut initializer: impl FnMut(&mut [u64]),
     sorter_name: &str,
     array_type: &str,
-) -> Result<(f64, f64, f64), Box<dyn Error>> {
-    let mut a: Vec<u64> = vec![0; SIZE];
+) -> Result<(Duration, Duration, Duration), Box<dyn Error>> {
+    let mut a = vec![0; SIZE];
     initializer(&mut a);
 
     //println!("Warm Runs for {sorter_name} with {array_type} array...");
@@ -187,23 +184,24 @@ fn run_benchmark(
 
     //println!("Running benchmark for {sorter_name} with {array_type} array...");
 
-    let (mut total_duration, mut worst_duration): (f64, f64) = (0.0, 0.0);
+    let mut total_duration = Duration::ZERO;
+    let mut worst_duration = Duration::ZERO;
 
     for _ in 0..NUM_OF_ITERS {
         let start = Instant::now();
         sorter(&mut a);
-        let elapsed_s = start.elapsed().as_secs_f64();
+        let elapsed_s = start.elapsed();
 
         total_duration += elapsed_s;
         worst_duration = worst_duration.max(elapsed_s);
 
         initializer(&mut a);
     }
-    let avg_duration = total_duration / f64::from(NUM_OF_ITERS);
+    let avg_duration = total_duration / NUM_OF_ITERS;
 
-    let (ad, ad_unit) = fmt_time(avg_duration);
-    let (wd, wd_unit) = fmt_time(worst_duration);
-    let (td, td_unit) = fmt_time(total_duration);
+    let (ad, ad_unit) = fmt_time(avg_duration.as_secs_f64());
+    let (wd, wd_unit) = fmt_time(worst_duration.as_secs_f64());
+    let (td, td_unit) = fmt_time(total_duration.as_secs_f64());
 
     println!(
         "{sorter_name:<14} {array_type:<8} {ad:>10.2} {ad_unit:<2} {wd:>12.2} {wd_unit:<2} {td:>12.2} {td_unit:<2}"
@@ -215,12 +213,12 @@ fn run_benchmark(
 fn main() -> Result<(), Box<dyn Error>> {
     let mut rng = Rng::new(42);
 
-    let sorted_initializer = |a: &mut [u64]| {
+    let mut sorted_initializer = |a: &mut [u64]| {
         for (i, v) in a.iter_mut().enumerate() {
             *v = i as u64;
         }
     };
-    let reverse_initializer = |a: &mut [u64]| {
+    let mut reverse_initializer = |a: &mut [u64]| {
         for (i, v) in a.iter_mut().rev().enumerate() {
             *v = i as u64;
         }
@@ -235,17 +233,23 @@ fn main() -> Result<(), Box<dyn Error>> {
     );
     println!("{:-<69}", "");
 
-    run_benchmark(bubble_sort, sorted_initializer, "bubble", "sorted")?;
-    run_benchmark(bubble_sort, reverse_initializer, "bubble", "reverse")?;
-    run_benchmark(bubble_sort, &mut random_initializer, "bubble", "random")?;
+    let sorters: [(&str, fn(&mut [u64])); 3] = [
+        ("bubble", bubble_sort),
+        ("merge", merge_sort),
+        ("quick", quick_sort),
+    ];
 
-    run_benchmark(merge_sort, sorted_initializer, "merge", "sorted")?;
-    run_benchmark(merge_sort, reverse_initializer, "merge", "reverse")?;
-    run_benchmark(merge_sort, &mut random_initializer, "merge", "random")?;
+    let mut arrays: [(&str, &mut dyn FnMut(&mut [u64])); 3] = [
+        ("sorted", &mut sorted_initializer),
+        ("reverse", &mut reverse_initializer),
+        ("random", &mut random_initializer),
+    ];
 
-    run_benchmark(quick_sort, sorted_initializer, "quick", "sorted")?;
-    run_benchmark(quick_sort, reverse_initializer, "quick", "reverse")?;
-    run_benchmark(quick_sort, &mut random_initializer, "quick", "random")?;
+    for (sorter_name, sorter) in sorters {
+        for (array_name, array_initializer) in &mut arrays {
+            run_benchmark(sorter, array_initializer, sorter_name, array_name)?;
+        }
+    }
 
     Ok(())
 }
