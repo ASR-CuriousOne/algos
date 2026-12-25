@@ -50,7 +50,7 @@ cargo run --release --bin sorting_bench
 | | Jacobi Eigenvalue Solver | ● | ○ |
 | Linear Equation Solvers | Forward / Backward Substitution | ● | ○ |
 | | Cholesky Decomposition | ● | ○ |
-| Path Solvers | Dijkstra's | ● | ○ |
+| Path Solvers | Dijkstra's | ● | ● |
 | | Floyd Warshall | ● | ○ |
 | | Bellman Ford | ● | ○ |
 | Sorting | Radix Sort | ● | ● |
