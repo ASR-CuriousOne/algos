@@ -20,6 +20,7 @@ g++ -std=c++23 -IdataStructures pathSolvers/dijkstras.cpp && ./a.out
 ```sh
 cargo run --bin dijkstras
 cargo run --bin gauss_sidel -- 25 ../data/iterativeSolvers/A.txt ../data/iterativeSolvers/b.txt
+cargo run --release --bin sorting_bench
 ```
 
 ### Data Structures
@@ -52,13 +53,14 @@ cargo run --bin gauss_sidel -- 25 ../data/iterativeSolvers/A.txt ../data/iterati
 | Path Solvers | Dijkstra's | ● | ○ |
 | | Floyd Warshall | ● | ○ |
 | | Bellman Ford | ● | ○ |
-| Sorting | Radix Sort | ● | ○ |
-| | Radix Sort (optimal) | ● | ○ |
+| Sorting | Radix Sort | ● | ● |
+| | Radix Sort (optimal) | ● | ● |
+| | Quick Sort | ○ | ● |
 | Trees | Euler Tour | ● | ○ |
 | Miscellaneous | GCD | ● | ● |
 | | Gosper's Hack | ● | ● |
 | | Kruskal's Minimum Spanning Tree | ● | ○ |
 | | Kahn's Topological Sort | ● | ○ |
 | | Gale Shapley Stable Matching | ● | ○ |
-| | Bubble / Merge Sort | ● | ○ |
+| | Bubble / Merge Sort | ● | ● |
 | | Heap's Permutation Generation | ● | ○ |
