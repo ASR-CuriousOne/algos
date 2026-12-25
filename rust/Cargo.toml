@@ -101,6 +101,10 @@ name = "kruskals"
 path = "missiz/kruskals.rs"
 
 [[bin]]
+name = "sorting_bench"
+path = "sorting/runner.rs"
+
+[[bin]]
 name = "sorting"
 path = "missiz/sorting.rs"
 
@@ -115,14 +119,6 @@ path = "path_solvers/dijkstras.rs"
 [[bin]]
 name = "floyd_warshall"
 path = "path_solvers/floyd_warshall.rs"
-
-[[bin]]
-name = "radix_sort"
-path = "sorting/radix_sort.rs"
-
-[[bin]]
-name = "radix_sort_optimal"
-path = "sorting/radix_sort_optimal.rs"
 
 [[bin]]
 name = "euler_tour"
