@@ -51,8 +51,8 @@ cargo run --release --bin sorting_bench
 | Linear Equation Solvers | Forward / Backward Substitution | ● | ○ |
 | | Cholesky Decomposition | ● | ○ |
 | Path Solvers | Dijkstra's | ● | ● |
-| | Floyd Warshall | ● | ○ |
-| | Bellman Ford | ● | ○ |
+| | Floyd Warshall | ● | ● |
+| | Bellman Ford | ● | ● |
 | Sorting | Radix Sort | ● | ● |
 | | Radix Sort (optimal) | ● | ● |
 | | Quick Sort | ○ | ● |
