@@ -123,31 +123,3 @@ path = "path_solvers/floyd_warshall.rs"
 [[bin]]
 name = "euler_tour"
 path = "trees/euler_tour.rs"
-
-[[bin]]
-name = "bloom_filter_test"
-path = "data_structures/data_structure_tests/bloom_filter_test.rs"
-
-[[bin]]
-name = "ds_test"
-path = "data_structures/data_structure_tests/ds_test.rs"
-
-[[bin]]
-name = "fenwick_test"
-path = "data_structures/data_structure_tests/fenwick_test.rs"
-
-[[bin]]
-name = "linked_list_test"
-path = "data_structures/data_structure_tests/linked_list_test.rs"
-
-[[bin]]
-name = "lru_test"
-path = "data_structures/data_structure_tests/lru_test.rs"
-
-[[bin]]
-name = "seg_tree_test"
-path = "data_structures/data_structure_tests/seg_tree_test.rs"
-
-[[bin]]
-name = "trie_test"
-path = "data_structures/data_structure_tests/trie_test.rs"

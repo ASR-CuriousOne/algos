@@ -27,7 +27,7 @@ cargo run --release --bin sorting_bench
 | Structure | C++ | Rust |
 |---|:-:|:-:|
 | Disjoint Set | ● | ● |
-| Fenwick Tree | ● | ○ |
+| Fenwick Tree | ● | ● |
 | Segment Tree | ● | ○ |
 | Singly Linked List | ● | ○ |
 | LRU | ● | ○ |
