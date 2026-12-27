@@ -28,7 +28,7 @@ cargo run --release --bin sorting_bench
 |---|:-:|:-:|
 | Disjoint Set | ● | ● |
 | Fenwick Tree | ● | ● |
-| Segment Tree | ● | ○ |
+| Segment Tree | ● | ● |
 | Singly Linked List | ● | ○ |
 | LRU | ● | ○ |
 | Bloom Filter | ● | ○ |
