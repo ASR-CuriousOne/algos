@@ -26,7 +26,7 @@ cargo run --release --bin sorting_bench
 ### Data Structures
 | Structure | C++ | Rust |
 |---|:-:|:-:|
-| Disjoint Set | ● | ○ |
+| Disjoint Set | ● | ● |
 | Fenwick Tree | ● | ○ |
 | Segment Tree | ● | ○ |
 | Singly Linked List | ● | ○ |
@@ -59,7 +59,7 @@ cargo run --release --bin sorting_bench
 | Trees | Euler Tour | ● | ○ |
 | Miscellaneous | GCD | ● | ● |
 | | Gosper's Hack | ● | ● |
-| | Kruskal's Minimum Spanning Tree | ● | ○ |
+| | Kruskal's Minimum Spanning Tree | ● | ● |
 | | Kahn's Topological Sort | ● | ○ |
 | | Gale Shapley Stable Matching | ● | ○ |
 | | Bubble / Merge Sort | ● | ● |
