@@ -30,7 +30,7 @@ cargo run --release --bin sorting_bench
 | Fenwick Tree | ● | ● |
 | Segment Tree | ● | ● |
 | Singly Linked List | ● | ○ |
-| LRU | ● | ○ |
+| LRU | ● | ● |
 | Bloom Filter | ● | ○ |
 | Trie | ● | ○ |
 | Matrix | ● | ○ |
