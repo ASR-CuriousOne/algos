@@ -32,7 +32,7 @@ cargo run --release --bin sorting_bench
 | Singly Linked List | ● | ○ |
 | LRU | ● | ● |
 | Bloom Filter | ● | ○ |
-| Trie | ● | ○ |
+| Trie | ● | ● |
 | Matrix | ● | ○ |
 
 ### Algorithms
