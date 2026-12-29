@@ -8,6 +8,7 @@ mod bubble;
 mod merge;
 mod quick;
 mod radix;
+mod std_sort;
 mod utils;
 
 use bubble::Bubble;
@@ -15,6 +16,7 @@ use merge::Merge;
 use quick::Quick;
 use radix::RadixBase10;
 use radix::RadixOptimal;
+use std_sort::{StdSort, StdSortUnstable};
 
 use arrays::{Random, Reverse, Sorted};
 
@@ -82,18 +84,28 @@ fn run_benchmark(
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
+    println!("Running benchmarks on arrays of size {SIZE} with {NUM_OF_ITERS} iterations.");
+
     println!(
         "{:<30} {:<8} {:>13} {:>15} {:>15}",
         "Sorter", "Case", "Avg", "Worst", "Total"
     );
     println!("{:-<85}", "");
 
-    let sorters: [&dyn Sorter; 5] = [&Bubble, &Merge, &Quick, &RadixBase10, &RadixOptimal];
+    let sorters: [&dyn Sorter; 7] = [
+        &Bubble,
+        &Merge,
+        &Quick,
+        &RadixBase10,
+        &RadixOptimal,
+        &StdSort,
+        &StdSortUnstable,
+    ];
 
     let mut arrays: [Box<dyn Array>; 3] = [
         Box::new(Sorted),
         Box::new(Reverse),
-        Box::new(Random::new(42))
+        Box::new(Random::new(42)),
     ];
 
     for sorter in sorters {
