@@ -31,7 +31,7 @@ cargo run --release --bin sorting_bench
 | Segment Tree | ● | ● |
 | Singly Linked List | ● | ○ |
 | LRU | ● | ● |
-| Bloom Filter | ● | ○ |
+| Bloom Filter | ● | ● |
 | Trie | ● | ● |
 | Matrix | ● | ○ |
 
