@@ -38,7 +38,7 @@ cargo run --release --bin sorting_bench
 ### Algorithms
 | Category | Algorithm | C++ | Rust |
 |---|---|:-:|:-:|
-| Automaton | Deterministic Finite Automaton | ● | ○ |
+| Automaton | Deterministic Finite Automaton | ● | ● |
 | Blockchain | Merkle Tree | ● | ○ |
 | Caching | Belady's Optimal Page Replacement | ● | ○ |
 | Differential Solvers | Runge Kutta | ● | ○ |
