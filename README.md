@@ -60,7 +60,7 @@ cargo run --release --bin sorting_bench
 | Miscellaneous | GCD | ● | ● |
 | | Gosper's Hack | ● | ● |
 | | Kruskal's Minimum Spanning Tree | ● | ● |
-| | Kahn's Topological Sort | ● | ○ |
+| | Kahn's Topological Sort | ● | ● |
 | | Gale Shapley Stable Matching | ● | ○ |
 | | Bubble / Merge Sort | ● | ● |
 | | Heap's Permutation Generation | ● | ○ |
