@@ -56,7 +56,7 @@ cargo run --release --bin sorting_bench
 | Sorting | Radix Sort | ● | ● |
 | | Radix Sort (optimal) | ● | ● |
 | | Quick Sort | ○ | ● |
-| Trees | Euler Tour | ● | ○ |
+| Trees | Euler Tour | ● |  ●|
 | Miscellaneous | GCD | ● | ● |
 | | Gosper's Hack | ● | ● |
 | | Kruskal's Minimum Spanning Tree | ● | ● |
