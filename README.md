@@ -64,3 +64,4 @@ cargo run --release --bin sorting_bench
 | | Gale Shapley Stable Matching | ● | ○ |
 | | Bubble / Merge Sort | ● | ● |
 | | Heap's Permutation Generation | ● | ● |
+| | Heap's Permutation Generation (iterative) | ○ | ● |
