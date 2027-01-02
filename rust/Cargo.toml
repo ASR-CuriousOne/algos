@@ -93,6 +93,10 @@ name = "heaps_algorithm"
 path = "missiz/heaps_algorithm.rs"
 
 [[bin]]
+name = "heaps_iterative"
+path = "missiz/heaps_iterative.rs"
+
+[[bin]]
 name = "kahns_algorithm"
 path = "missiz/kahns_algorithm.rs"
 

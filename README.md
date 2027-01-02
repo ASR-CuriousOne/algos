@@ -63,4 +63,4 @@ cargo run --release --bin sorting_bench
 | | Kahn's Topological Sort | ● | ● |
 | | Gale Shapley Stable Matching | ● | ○ |
 | | Bubble / Merge Sort | ● | ● |
-| | Heap's Permutation Generation | ● | ○ |
+| | Heap's Permutation Generation | ● | ● |
